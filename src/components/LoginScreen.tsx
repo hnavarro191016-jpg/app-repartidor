@@ -32,7 +32,13 @@ export function LoginScreen() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 p-4">
+    <div
+      className="min-h-[100dvh] w-full flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 p-4"
+      style={{
+        paddingTop: "calc(env(safe-area-inset-top) + 1rem)",
+        paddingBottom: "calc(env(safe-area-inset-bottom) + 1rem)",
+      }}
+    >
       <div className="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden">
         <div className="px-6 pt-8 pb-5 text-center space-y-2">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/30">

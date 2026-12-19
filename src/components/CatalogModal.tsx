@@ -130,8 +130,11 @@ export function CatalogModal({ operatorId, isAdmin = false, onClose }: Props) {
   );
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="bg-white w-full sm:max-w-xl max-h-[90vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+    <div
+      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+      style={{ paddingTop: "env(safe-area-inset-top)" }}
+    >
+      <div className="bg-white w-full sm:max-w-xl max-h-[88dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
         <div className="px-4 py-3.5 bg-slate-900 text-white flex items-center justify-between shrink-0">
           <div>
             <p className="text-[11px] text-blue-300 font-bold uppercase tracking-wider">Ajustes Rápidos</p>

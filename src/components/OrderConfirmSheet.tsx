@@ -127,8 +127,11 @@ export function OrderConfirmSheet({ order, buyerPhone, initialDiscardedIds, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="bg-white w-full sm:max-w-xl max-h-[94dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+    <div
+      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+      style={{ paddingTop: "env(safe-area-inset-top)" }}
+    >
+      <div className="bg-white w-full sm:max-w-xl max-h-[88dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
         <div className="px-4 py-3.5 bg-slate-900 text-white flex items-center justify-between shrink-0">
           <div>
             <p className="text-xs text-blue-300 font-bold uppercase tracking-wider">
@@ -301,7 +304,10 @@ export function OrderConfirmSheet({ order, buyerPhone, initialDiscardedIds, onCl
           })}
         </div>
 
-        <div className="p-4 bg-slate-50 border-t border-slate-200 space-y-3 shrink-0">
+        <div
+          className="p-4 bg-slate-50 border-t border-slate-200 space-y-3 shrink-0"
+          style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 1rem)" }}
+        >
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="bg-white rounded-lg p-2 border border-slate-200">
               <p className="text-[10px] font-bold uppercase text-slate-500">Solicitado</p>

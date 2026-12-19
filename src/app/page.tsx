@@ -221,11 +221,16 @@ export default function AppRepartidorPage() {
     operators[0] || { id: effectiveOperatorId, name: currentUser?.name || "Hugo Navarro", phone: "" };
 
   const categories = useMemo(() => {
-    const set = new Set<string>();
+    const map = new Map<string, string>();
     products.forEach((p) => {
-      if (p.category) set.add(p.category);
+      const raw = (p.category || "").trim();
+      if (!raw) return;
+      const key = raw.toLowerCase();
+      if (!map.has(key)) {
+        map.set(key, raw.charAt(0).toUpperCase() + raw.slice(1));
+      }
     });
-    return ["Todas", ...Array.from(set).sort()];
+    return ["Todas", ...Array.from(map.values()).sort()];
   }, [products]);
 
   const updateDraft = (productId: string, field: "packs" | "loose", delta: number) => {
@@ -284,7 +289,9 @@ export default function AppRepartidorPage() {
         !searchTerm.trim() ||
         p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         p.category.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchCat = selectedCategory === "Todas" || p.category === selectedCategory;
+      const matchCat =
+        selectedCategory === "Todas" ||
+        (p.category || "").trim().toLowerCase() === selectedCategory.toLowerCase();
       const matchSelected = !showOnlySelected || Boolean(draftCart[p.id]);
       return matchSearch && matchCat && matchSelected;
     });
@@ -487,8 +494,11 @@ export default function AppRepartidorPage() {
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-slate-50 pb-32">
       {/* Header */}
-      <header className="sticky top-0 z-30 bg-slate-900 text-white shadow-md">
-        <div className="max-w-2xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      <header
+        className="sticky top-0 z-30 bg-slate-900 text-white shadow-md"
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
+      >
+        <div className="max-w-2xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-primary flex items-center justify-center font-black text-white shadow-sm shrink-0">
               <Package className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -559,7 +569,10 @@ export default function AppRepartidorPage() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md">
+        <div
+          className="fixed left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md"
+          style={{ top: "calc(env(safe-area-inset-top) + 4.5rem)" }}
+        >
           <div className="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 text-xs font-semibold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{toast}</span>
@@ -741,7 +754,10 @@ export default function AppRepartidorPage() {
             </div>
 
             {draftItems.length > 0 && (
-              <div className="fixed bottom-16 left-0 right-0 z-20 px-3 pb-2 pointer-events-none">
+              <div
+                className="fixed left-0 right-0 z-20 px-3 pb-2 pointer-events-none"
+                style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
+              >
                 <div className="max-w-2xl mx-auto bg-slate-900 text-white rounded-2xl p-3 shadow-2xl border border-slate-700 pointer-events-auto space-y-2.5">
                   <div className="flex items-center justify-between">
                     <div>
@@ -1624,7 +1640,10 @@ export default function AppRepartidorPage() {
       </main>
 
       {/* Bottom Nav */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] pb-[env(safe-area-inset-bottom)]">
+      <nav
+        className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]"
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      >
         <div className="max-w-2xl mx-auto grid grid-cols-4 h-16">
           <button
             type="button"
