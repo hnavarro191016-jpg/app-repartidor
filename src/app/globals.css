@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #0052FF;
+  --color-background: #F8FAFC;
+  --color-foreground: #0F172A;
+  --color-border: #E2E8F0;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
